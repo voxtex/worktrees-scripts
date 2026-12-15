@@ -32,6 +32,12 @@ Create a git worktree named `worktree-name` based on `branch`. If no branch is p
 
 Also copies over untracked convenience files to the new worktree: `.env`, `.envrc`, `.tool-versions`, `mise.toml`, and the root `node_modules` directory. On macOS or *BSD, Copy-on-Write is used when available to save space.
 
+To copy more files, add a `.worktrees-scripts` file to the root of the project (next to `.bare`) with a space-separated list of file names:
+
+```
+files_to_copy=.secretrc config.local.json
+```
+
 `git wtremove <worktree-name>`
 
 Remove a worktree, prune it, and delete its associated branch.
